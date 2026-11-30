@@ -16,7 +16,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public const string Editor = "editor@voorbeeld.com";
     public const string Gebruiker = "gebruiker@voorbeeld.com";
 
-    private readonly string _dbName = "tests-" + Guid.NewGuid();
+    private readonly string TestDatabase = "tests-" + Guid.NewGuid();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -24,7 +24,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<DbContextOptions<AppDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
-            services.AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase(_dbName));
+            services.AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase(TestDatabase));
         });
     }
 

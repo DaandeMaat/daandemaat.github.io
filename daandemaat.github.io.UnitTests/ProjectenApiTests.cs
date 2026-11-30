@@ -187,18 +187,15 @@ public class ProjectenApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Put_GebruikerZonderRechten_Geeft403EnLaatProjectOngewijzigd()
     {
-        // Arrange
         var admin = await factory.LoginAsync(ApiFactory.Admin);
         var project = await MaakAan(admin, "Origineel-403");
         var gebruiker = await factory.LoginAsync(ApiFactory.Gebruiker);
         var wijziging = NieuwProject("Gebruiker gewijzigd");
         wijziging.Id = project.Id;
 
-        // Act
         var response = await gebruiker.PutAsJsonAsync($"{Url}/{project.Id}", wijziging);
         var opgehaald = await admin.GetFromJsonAsync<Project>($"{Url}/{project.Id}");
 
-        // Assert
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         Assert.Equal("Origineel-403", opgehaald!.Titel);
     }
