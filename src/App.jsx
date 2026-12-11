@@ -1,11 +1,11 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar.jsx'
-import Home from './pages/index.jsx'
-import WhoAmI from './pages/WhoAmI.jsx'
-import Projecten from './pages/Projecten.jsx'
-import Blogs from './pages/Blogs.jsx'
-import Invoerformulier from './pages/Invoerformulier.jsx'
-import API from './pages/API.jsx'
+import Navbar from '../components/Navbar.jsx'
+import Home from '../pages/index.jsx'
+import WhoAmI from '../pages/WhoAmI.jsx'
+import Projecten from '../pages/Projecten.jsx'
+import Blogs from '../pages/Blogs.jsx'
+import Invoerformulier from '../pages/Invoerformulier.jsx'
+import API from '../pages/API.jsx'
 
 export default function App() {
   return (
