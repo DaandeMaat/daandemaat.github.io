@@ -7,9 +7,9 @@ export default function Navbar() {
         <li><NavLink to="index">Home</NavLink></li>
         <li><NavLink to="whoami"><span lang="en">WhoAmI</span></NavLink></li>
         <li><NavLink to="projecten">Projecten</NavLink></li>
-        <li><NavLink to="blog">Blog</NavLink></li>
+        <li><NavLink to="blogs">Blog</NavLink></li>
         <li><NavLink to="invoerformulier">Invoerformulier</NavLink></li>
-        <li><NavLink to="api-aanroepen">API aanroepen</NavLink></li>
+        <li><NavLink to="api">API aanroepen</NavLink></li>
       </ul>
     </nav>
   )

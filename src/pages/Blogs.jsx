@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
-
-function parseDatum(datumStr) {
-  const [dag, maand, jaar] = datumStr.split('-').map(Number)
-  return new Date(jaar, maand - 1, dag)
-}
+import { haalBlogsOp } from '../utils/blogApi.js'
+import { formatteerDatum } from '../utils/Datum.js'
 
 export default function Blogs() {
   const [blogs, setBlogs] = useState([])
@@ -13,16 +10,10 @@ export default function Blogs() {
   useEffect(() => {
     let genegeerd = false
 
-    fetch(`${import.meta.env.BASE_URL}./Data/Seed/Blogposts.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Fout ${response.status}`)
-        return response.json()
-      })
+    haalBlogsOp()
       .then((data) => {
         if (genegeerd) return
-        setBlogs(
-          [...data].sort((a, b) => parseDatum(b.datum) - parseDatum(a.datum)),
-        )
+        setBlogs([...data].sort((a, b) => b.datum.localeCompare(a.datum)))
       })
       .catch((error) => {
         if (!genegeerd) setFout(error.message)
@@ -44,21 +35,18 @@ export default function Blogs() {
       <h1>Blog</h1>
 
       <div id="blogLijst">
-        {blogs.map((post, index) => {
-          const [dag, maand, jaar] = post.datum.split('-')
-
-          return (
-            <div
-              key={`${post.datum}-${post.titel}`}
-              className="blogpost"
-              aria-labelledby={`blog-titel-${index}`}
-            >
-              <h2 id={`blog-titel-${index}`}>{post.titel}</h2>
-              <time dateTime={`${jaar}-${maand}-${dag}`}>{post.datum}</time>
-              <p className="blog-inhoud">{post.inhoud}</p>
-            </div>
-          )
-        })}
+        {blogs.length === 0 && <p>Er zijn nog geen blogposts.</p>}
+        {blogs.map((post) => (
+          <div
+            key={post.id}
+            className="blogpost"
+            aria-labelledby={`blog-titel-${post.id}`}
+          >
+            <h2 id={`blog-titel-${post.id}`}>{post.titel}</h2>
+            <time dateTime={post.datum}>{formatteerDatum(post.datum)}</time>
+            <p className="blog-inhoud">{post.inhoud}</p>
+          </div>
+        ))}
       </div>
     </>
   )

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import '../styling/APIUitlezen.css'
-import { haalAllesOp } from '../utils/pokemonApi.js'
-import { achtergrondStijl } from '../utils/typeKleuren.js'
+import { haalAllesOp } from '../utils/PokemonApi.js'
+import { achtergrondStijl } from '../utils/TypeKleuren.js'
 
 const STORAGE_KEY = 'mijn-team'
 

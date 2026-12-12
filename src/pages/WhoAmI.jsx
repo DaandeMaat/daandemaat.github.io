@@ -16,8 +16,8 @@ export default function WhoAmI() {
       <div>
         <p>
           Mijn naam is Daan de Maat en ik ben 22 jaar oud. Ik volg de opleiding
-          tot software developer aan de Haagse Hogeschool en zit momenteel in
-          leerjaar 2 semester 3.
+          tot software developer aan de Haagse Hogeschool.
+          In mijn opleiding heb ik geleerd om te werken met verschillende programmeertalen en frameworks, zoals Java, Python, JavaScript en React. Ik heb ook ervaring met het werken in teamverband en het gebruik van versiebeheersystemen zoals Git.
         </p>
         <p>
           Ik woon in Den Haag en ben een enthousiaste software developer. Ik

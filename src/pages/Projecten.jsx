@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../styling/Projecten.css'
-
-function parseDatum(datumStr) {
-  const [dag, maand, jaar] = datumStr.split('-').map(Number)
-  return new Date(jaar, maand - 1, dag)
-}
+import { haalProjectenOp } from '../utils/ProjectenApi.js'
+import { formatteerDatum } from '../utils/Datum.js'
 
 const STATUS_TEKST = {
   oudNaarNieuw: 'Projecten gesorteerd van oud naar nieuw',
@@ -20,11 +17,7 @@ export default function Projecten() {
   useEffect(() => {
     let genegeerd = false
 
-    fetch(`${import.meta.env.BASE_URL}./Data/Seed/ProjectDatum.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Fout ${response.status}`)
-        return response.json()
-      })
+    haalProjectenOp()
       .then((data) => {
         if (!genegeerd) setProjecten(data)
       })
@@ -48,13 +41,9 @@ export default function Projecten() {
 
   let getoond = projecten
   if (volgorde === 'oudNaarNieuw') {
-    getoond = [...projecten].sort(
-      (a, b) => parseDatum(a.datum) - parseDatum(b.datum),
-    )
+    getoond = [...projecten].sort((a, b) => a.datum.localeCompare(b.datum))
   } else if (volgorde === 'nieuwNaarOud') {
-    getoond = [...projecten].sort(
-      (a, b) => parseDatum(b.datum) - parseDatum(a.datum),
-    )
+    getoond = [...projecten].sort((a, b) => b.datum.localeCompare(a.datum))
   }
 
   if (laden) return <p>Projecten laden...</p>
@@ -72,11 +61,12 @@ export default function Projecten() {
       </p>
 
       <div id="projectenLijst">
+        {getoond.length === 0 && <p>Er zijn nog geen projecten.</p>}
         {getoond.map((project) => (
-          <div key={`${project.titel}-${project.datum}`} className="project">
+          <div key={project.id} className="project">
             <h3>{project.titel}</h3>
             <p>{project.beschrijving}</p>
-            <p>Gestart op: {project.datum}</p>
+            <p>Gestart op: {formatteerDatum(project.datum)}</p>
             <a
               href={project.link}
               target="_blank"

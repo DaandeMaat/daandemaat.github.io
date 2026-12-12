@@ -20,7 +20,6 @@ function naarTypeKleur(naam) {
   return engelsNaam ? TYPE_KLEUREN[engelsNaam] : null
 }
 
-// Geeft een style-object voor een kaart, of undefined als er geen bekend type is
 export function achtergrondStijl(typeNamen) {
   const kleuren = typeNamen.map(naarTypeKleur).filter(Boolean)
 
