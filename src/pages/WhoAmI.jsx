@@ -1,5 +1,5 @@
 import '../styling/WhoAmI.css'
-import profielFoto from './src/assets/b1e7e934-c754-4eb7-a28b-8ee9f0ccdd05.jpeg'
+import profielFoto from '../assets/b1e7e934-c754-4eb7-a28b-8ee9f0ccdd05.jpeg'
 
 export default function WhoAmI() {
   return (
