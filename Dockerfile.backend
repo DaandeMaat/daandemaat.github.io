@@ -1,0 +1,35 @@
+
+# STAGE 1: Applicatie bouwen
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# Projectbestand kopiëren en dependencies herstellen
+COPY ["daandemaat.github.io.csproj", "./"]
+RUN dotnet restore "daandemaat.github.io.csproj"
+
+# Alle broncode kopiëren
+COPY . .
+
+# Applicatie publiceren
+RUN dotnet publish "daandemaat.github.io.csproj" \
+    -c Release \
+    -o /app/publish \
+    --no-restore
+
+# STAGE 2: Applicatie uitvoeren
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+
+# Gepubliceerde applicatie kopiëren
+COPY --from=build /app/publish .
+
+# Seedbestanden beschikbaar maken
+COPY --from=build /src/Data/Seed ./Data/Seed
+
+# API beschikbaar maken op poort 8080
+ENV ASPNETCORE_HTTP_PORTS=8080
+ENV ASPNETCORE_ENVIRONMENT=Production
+
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "daandemaat.github.io.dll"]

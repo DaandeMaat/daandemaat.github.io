@@ -21,7 +21,7 @@ public static class DbSeeder
 
         if (!await context.Blogs.AnyAsync())
         {
-            var blogs = await LoadAsync<BlogSeed>(Path.Combine(seedPath, "blogs.json"));
+            var blogs = await LoadAsync<BlogSeed>(Path.Combine(seedPath, "Blogposts.json"));
             context.Blogs.AddRange(blogs.Select(b => new Blog
             {
                 Titel = b.Titel,
@@ -32,7 +32,7 @@ public static class DbSeeder
 
         if (!await context.Projecten.AnyAsync())
         {
-            var projecten = await LoadAsync<ProjectSeed>(Path.Combine(seedPath, "projecten.json"));
+            var projecten = await LoadAsync<ProjectSeed>(Path.Combine(seedPath, "ProjectDatum.json"));
             context.Projecten.AddRange(projecten.Select(p => new Project
             {
                 Titel = p.Titel,
