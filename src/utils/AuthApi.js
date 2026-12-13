@@ -1,4 +1,4 @@
-import { request } from './Client.js'
+import { request } from '../api/Client.js'
 
 export const haalHuidigeGebruikerOp = () => request('/api/auth/me')
 
