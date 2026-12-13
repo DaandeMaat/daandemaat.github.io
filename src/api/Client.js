@@ -16,5 +16,16 @@ export async function request(pad, { method = 'GET', body } = {}) {
   if (!response.ok) {
     throw new ApiError(response.status, `Fout ${response.status}`)
   }
-  return response.status === 204 ? null : response.json()
+  if (response.status === 204) return null
+
+  const type = response.headers.get('content-type') ?? ''
+  if (type.includes('application/json')) return response.json()
+
+  const tekst = await response.text()
+  if (tekst.trim() === '') return null
+
+  throw new ApiError(
+    response.status,
+    'Geen JSON ontvangen. Draait de API en klopt de Vite-proxy?',
+  )
 }

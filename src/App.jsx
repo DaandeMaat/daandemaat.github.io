@@ -17,7 +17,7 @@ export default function App() {
         <Route path="/Blogs" element={<Blogs />} />
         <Route path="/Invoerformulier" element={<Invoerformulier />} />
 
-        <Route path="/API" element={<Protected rollen={["Admin"]}><API />
+        <Route path="/API" element={<Protected toegestaneRollen={["Admin"]}><API />
         </Protected>
         } />
     </Routes>

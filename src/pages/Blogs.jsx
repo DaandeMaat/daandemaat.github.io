@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { haalBlogsOp } from '../utils/blogApi.js'
-import { formatteerDatum } from '../utils/Datum.js'
+import { haalBlogsOp } from '../api/BlogApi.js'
+import { formatteerDatum } from '../api/Datum.js'
 
 export default function Blogs() {
   const [blogs, setBlogs] = useState([])

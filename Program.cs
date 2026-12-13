@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using daandemaat.github.io.Services;
 using daandemaat.github.io.Models;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,6 +49,18 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapIdentityApi<User>();
+
+app.MapGet("/api/auth/me", (ClaimsPrincipal user) => Results.Ok(new
+{
+    naam = user.Identity?.Name,
+    rollen = user.FindAll(ClaimTypes.Role).Select(c => c.Value)
+})).RequireAuthorization();
+
+app.MapPost("/api/auth/logout", async (SignInManager<User> signInManager) =>
+{
+    await signInManager.SignOutAsync();
+    return Results.NoContent();
+}).RequireAuthorization();
 
 app.Run();
 

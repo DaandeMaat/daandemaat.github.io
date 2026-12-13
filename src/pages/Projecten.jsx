@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../styling/Projecten.css'
-import { haalProjectenOp } from '../utils/ProjectenApi.js'
-import { formatteerDatum } from '../utils/Datum.js'
+import { haalProjectenOp } from '../api/ProjectenApi.js'
+import { formatteerDatum } from '../api/Datum.js'
 
 const STATUS_TEKST = {
   oudNaarNieuw: 'Projecten gesorteerd van oud naar nieuw',
