@@ -20,7 +20,7 @@ public class AuthMeTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Theory]
     [InlineData(ApiFactory.Admin, "Admin")]
     [InlineData(ApiFactory.Editor, "Editor")]
-    [InlineData(ApiFactory.Gebruiker, "Gebruiker")]
+    [InlineData(ApiFactory.Gast, "Gast")]
     public async Task Me_IngelogdeGebruiker_GeeftEigenNaamEnRol(string email, string rol)
     {
         var client = await factory.LoginAsync(email);

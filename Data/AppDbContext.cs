@@ -11,5 +11,5 @@ public class AppDbContext : IdentityDbContext<User>
     public DbSet<Blog> Blogs => Set<Blog>();
     public DbSet<Project> Projecten => Set<Project>();
     public DbSet<Test> Tests => Set<Test>();
-    public DbSet<User> Users => Set<User>();
+
 }

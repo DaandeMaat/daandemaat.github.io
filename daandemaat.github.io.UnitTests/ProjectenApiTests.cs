@@ -174,7 +174,7 @@ public class ProjectenApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var admin = await factory.LoginAsync(ApiFactory.Admin);
         var project = await MaakAan(admin, "Origineel-403");
-        var gebruiker = await factory.LoginAsync(ApiFactory.Gebruiker);
+        var gebruiker = await factory.LoginAsync(ApiFactory.Gast);
         var wijziging = NieuwProject("Gebruiker gewijzigd");
         wijziging.Id = project.Id;
 

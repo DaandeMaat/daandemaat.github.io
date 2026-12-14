@@ -54,35 +54,54 @@ public static class DbSeeder
         return JsonSerializer.Deserialize<List<T>>(json, Options) ?? new List<T>();
     }
     public static async Task SeedUsersAsync(
-        UserManager<User> userManager,
-        RoleManager<IdentityRole> roleManager)
+    UserManager<User> userManager,
+    RoleManager<IdentityRole> roleManager,
+    IConfiguration configuratie,
+    IHostEnvironment omgeving)
+{
+    string[] rollen = { "Gast", "Editor", "Admin" };
+    foreach (var rol in rollen)
     {
-        string[] roles = { "Gebruiker", "Editor", "Admin" };
-        foreach (var role in roles)
+        if (!await roleManager.RoleExistsAsync(rol))
+            await roleManager.CreateAsync(new IdentityRole(rol));
+    }
+
+    var accounts = new List<(string Email, string Wachtwoord, string Rol)>();
+
+    if (omgeving.IsDevelopment())
+    {
+        // Alleen lokaal: testaccounts met een bekend wachtwoord
+        const string testWachtwoord = "Testwachtwoord123!";
+        accounts.Add(("admin@voorbeeld.com", testWachtwoord, "Admin"));
+        accounts.Add(("editor@voorbeeld.com", testWachtwoord, "Editor"));
+        accounts.Add(("gast@voorbeeld.com", testWachtwoord, "Gast"));
+    }
+    else
+    {
+        // Online: alleen een beheerder, als e-mail en wachtwoord als geheim zijn ingesteld
+        var email = configuratie["Seed:AdminEmail"];
+        var wachtwoord = configuratie["Seed:AdminPassword"];
+        if (!string.IsNullOrWhiteSpace(email) && !string.IsNullOrWhiteSpace(wachtwoord))
+            accounts.Add((email, wachtwoord, "Admin"));
+    }
+
+    foreach (var (email, wachtwoord, rol) in accounts)
+    {
+        var user = await userManager.FindByNameAsync(email);
+        if (user is null)
         {
-            if (!await roleManager.RoleExistsAsync(role))
-                await roleManager.CreateAsync(new IdentityRole(role));
-        }
-
-        var testUsers = new[]
-        {
-            (Email: "admin@voorbeeld.com",     Role: "Admin"),
-            (Email: "editor@voorbeeld.com",    Role: "Editor"),
-            (Email: "gebruiker@voorbeeld.com", Role: "Gebruiker"),
-        };
-
-        foreach (var (email, role) in testUsers)
-        {
-            if (await userManager.FindByNameAsync(email) is not null) continue;
-
-            var user = new User { UserName = email, Email = email };
-            var result = await userManager.CreateAsync(user, "Testwachtwoord123!");
-
-            if (result.Succeeded)
-                await userManager.AddToRoleAsync(user, role);
-            else
+            user = new User { UserName = email, Email = email };
+            var result = await userManager.CreateAsync(user, wachtwoord);
+            if (!result.Succeeded)
+            {
                 foreach (var error in result.Errors)
                     Console.WriteLine($"[SEED ERROR] {email}: {error.Description}");
+                continue;
+            }
         }
+
+        if (!await userManager.IsInRoleAsync(user, rol))
+            await userManager.AddToRoleAsync(user, rol);
     }
+}
 }

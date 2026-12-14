@@ -7,7 +7,7 @@ namespace daandemaat.github.io.Controllers;
 
 [Route("api/test")]
 [ApiController]
-[Authorize(Roles = "Gebruiker, Admin, Editor")]
+[Authorize(Roles = "Gast, Admin, Editor")]
 
 public class TestController : ControllerBase
 {

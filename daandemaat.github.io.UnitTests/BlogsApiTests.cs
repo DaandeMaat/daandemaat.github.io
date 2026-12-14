@@ -101,7 +101,7 @@ public class BlogsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Post_GebruikerZonderRechten_Geeft403()
     {
-        var gebruiker = await factory.LoginAsync(ApiFactory.Gebruiker);
+        var gebruiker = await factory.LoginAsync(ApiFactory.Gast);
 
         var response = await gebruiker.PostAsJsonAsync(Url, NieuweBlog());
 
@@ -140,7 +140,7 @@ public class BlogsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var admin = await factory.LoginAsync(ApiFactory.Admin);
         var blog = await MaakAan(admin, "Origineel");
-        var gebruiker = await factory.LoginAsync(ApiFactory.Gebruiker);
+        var gebruiker = await factory.LoginAsync(ApiFactory.Gast);
         var wijziging = NieuweBlog("Geweigerd");
         wijziging.Id = blog.Id;
 

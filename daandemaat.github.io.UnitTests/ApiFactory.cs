@@ -14,7 +14,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public const string Wachtwoord = "Testwachtwoord123!";
     public const string Admin = "admin@voorbeeld.com";
     public const string Editor = "editor@voorbeeld.com";
-    public const string Gebruiker = "gebruiker@voorbeeld.com";
+    public const string Gast = "gast@voorbeeld.com";
 
     private readonly string TestDatabase = "tests-" + Guid.NewGuid();
 
@@ -38,7 +38,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public async Task<HttpClient> LoginAsync(string email, string wachtwoord = Wachtwoord)
     {
         var client = CreateApiClient();
-        var response = await client.PostAsJsonAsync("/login?useCookies=true", new { email, password = wachtwoord });
+        var response = await client.PostAsJsonAsync("/api/auth/login?useCookies=true", new { email, password = wachtwoord });
         response.EnsureSuccessStatusCode();
         return client;
     }
