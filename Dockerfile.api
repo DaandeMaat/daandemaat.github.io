@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY daandemaat.github.io.csproj ./
+RUN dotnet restore daandemaat.github.io.csproj
+COPY . .
+RUN dotnet publish daandemaat.github.io.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+COPY --from=build /src/Data/Seed ./Data/Seed
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+USER $APP_UID
+ENTRYPOINT ["dotnet", "daandemaat.github.io.dll"]

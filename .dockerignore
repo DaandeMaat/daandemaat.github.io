@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+daandemaat.github.io.UnitTests
+coveragereport
+TestResults
+dist
+.git
+.vs
+.vscode
+.env
+*.md
