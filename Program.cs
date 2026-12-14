@@ -24,14 +24,18 @@ builder.Services.AddIdentityApiEndpoints<User>()
 
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("CanEditBlogs", policy => policy.RequireRole("Editor", "Admin"))
-    .AddPolicy("CanEditProjects", policy => policy.RequireRole("Admin"));
+    .AddPolicy("CanEditProjects", policy => policy.RequireRole("Editor", "Admin"));
 
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await context.Database.MigrateAsync();
+        if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup")
+        && context.Database.IsRelational())
+    {
+        await context.Database.MigrateAsync();
+    }
     await DbSeeder.SeedAsync(context, app.Environment.ContentRootPath);
 
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();

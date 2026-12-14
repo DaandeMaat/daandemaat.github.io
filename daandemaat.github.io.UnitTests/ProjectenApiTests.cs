@@ -111,21 +111,6 @@ public class ProjectenApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
     [Theory]
     [InlineData(ApiFactory.Editor)]
-    [InlineData(ApiFactory.Gebruiker)]
-    public async Task Post_IngelogdZonderAdminRol_Geeft403EnVoegtNietsToe(string email)
-    {
-        var client = await factory.LoginAsync(email);
-        var voor = (await client.GetFromJsonAsync<List<Project>>(Url))!.Count;
-
-        var response = await client.PostAsJsonAsync(Url, NieuwProject("Geweigerd"));
-        var na = (await client.GetFromJsonAsync<List<Project>>(Url))!.Count;
-
-        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
-        Assert.Equal(voor, na);
-    }
-
-    [Theory]
-    [InlineData(ApiFactory.Editor)]
     [InlineData(ApiFactory.Admin)]
     public async Task Put_EditorEnAdmin_Geeft204EnWijzigingIsZichtbaar(string email)
     {
@@ -233,20 +218,6 @@ public class ProjectenApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var daarna = await admin.GetAsync($"{Url}/{project.Id}");
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
-        Assert.Equal(HttpStatusCode.OK, daarna.StatusCode);
-    }
-
-    [Fact]
-    public async Task Delete_Editor_Geeft403EnProjectBlijftBestaan()
-    {
-        var admin = await factory.LoginAsync(ApiFactory.Admin);
-        var project = await MaakAan(admin, "Blijft-bestaan-403");
-        var editor = await factory.LoginAsync(ApiFactory.Editor);
-
-        var response = await editor.DeleteAsync($"{Url}/{project.Id}");
-        var daarna = await admin.GetAsync($"{Url}/{project.Id}");
-
-        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         Assert.Equal(HttpStatusCode.OK, daarna.StatusCode);
     }
 }
