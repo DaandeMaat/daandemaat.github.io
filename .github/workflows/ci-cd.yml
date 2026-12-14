@@ -1,0 +1,29 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main, React]   # React staat er tijdelijk bij om te testen; straks alleen main
+  workflow_dispatch:           # handmatig starten via het tabblad Actions
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Backendtests
+        run: dotnet test daandemaat.github.io.UnitTests --configuration Release
+
+  build-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Productiebuild van React
+        run: npm run build
