@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("daandemaat.github.io.UnitTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8b21b08f755cae02fd5df0bcd751a4c4ce06f2d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1f73decd50ae7b06fb1e45c29dd7ed5ee54e2cd")]
 [assembly: System.Reflection.AssemblyProductAttribute("daandemaat.github.io.UnitTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("daandemaat.github.io.UnitTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
